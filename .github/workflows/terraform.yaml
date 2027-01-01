@@ -1,0 +1,25 @@
+name: terraform
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - terraform/**
+      - .terraformignore
+      - .github/workflows/terraform.yaml
+  workflow_dispatch:
+
+concurrency: terraform
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Deploy Terraform
+        uses: okkema/actions/terraform@v3
+        with:
+          terraform-token: ${{ secrets.TF_API_TOKEN }}

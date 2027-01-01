@@ -8,14 +8,12 @@ module "page" {
   source  = "app.terraform.io/okkema/page/cloudflare"
   version = "~> 1.0"
 
-  account_id      = var.cloudflare_account_id
-  zone_id         = var.cloudflare_zone_id
-  name            = var.github_repository
-  repo_name       = var.github_repository
-  build_command   = ""
-  destination_dir = "public"
-  hostnames       = ["@", "www"]
-  buckets         = [{ name = "BUCKET", bucket_name = module.bucket.id }]
+  account_id = var.cloudflare_account_id
+  zone_id    = var.cloudflare_zone_id
+  name       = var.github_repository
+  repo_name  = var.github_repository
+  hostnames  = ["@", "www"]
+  buckets    = [{ name = "BUCKET", bucket_name = module.bucket.id }]
   secrets = [
     { name = "OAUTH_CLIENT_SECRET", text = module.client.client_secret, },
     { name = "SENTRY_DSN", text = module.sentry.dsn, }

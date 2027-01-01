@@ -1,5 +1,5 @@
 locals {
-  audience = "https://${var.github_repository}.${module.zone.name}"
+  audience = "https://${module.zone.name}"
   scope    = "write:settings"
 
 }
@@ -12,7 +12,7 @@ module "page" {
   zone_id    = var.cloudflare_zone_id
   name       = var.github_repository
   repo_name  = var.github_repository
-  hostnames  = [var.github_repository]
+  hostnames  = ["@", "www"]
   buckets    = [{ name = "BUCKET", bucket_name = module.bucket.id }]
   secrets = [
     { name = "OAUTH_CLIENT_SECRET", text = module.client.client_secret, },
